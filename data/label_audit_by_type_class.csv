@@ -1,0 +1,12 @@
+studyType,mol_class,n_studies
+eqtl,eqtl_other,49558
+eqtl,exon,571565
+eqtl,gene_level_ge,622233
+eqtl,tx_isoform,469186
+gwas,gwas,168166
+pqtl,pqtl,3754
+sceqtl,sceqtl,288065
+sqtl,leafcutter_intron,340313
+sqtl,majiq_s,509795
+sqtl,majiq_t,394857
+tuqtl,tuqtl,554762

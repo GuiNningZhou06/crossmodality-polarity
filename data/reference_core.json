@@ -1,0 +1,207 @@
+[
+  {
+    "pmid": "43123369",
+    "intext": "Amente et al. 2026",
+    "ref_str": "Amente LD, Mills NT, Le TD, Hyppönen E, Lee SH (2026) LOVA-GWAS: disentangling direct genetic effects from indirect effects mediated by exposures via multivariable Mendelian randomization. Hum Genet 145:102. https://doi.org/10.1007/s00439-026-02878-7"
+  },
+  {
+    "pmid": "43106303",
+    "intext": "Andreev et al. 2026",
+    "ref_str": "Andreev I, Skoblov M, Sparber P (2026) Manual curation resolves misclassified loss-of-function variants in SCN1A within population databases. Hum Genet 145:99. https://doi.org/10.1007/s00439-026-02890-x"
+  },
+  {
+    "pmid": "28488700",
+    "intext": "Baralle and Giudice 2017",
+    "ref_str": "Baralle FE, Giudice J (2017) Alternative splicing as a regulator of development and tissue identity. Nat Rev Mol Cell Biol 18:437-451. https://doi.org/10.1038/nrm.2017.27"
+  },
+  {
+    "pmid": "39657122",
+    "intext": "Buniello et al. 2025",
+    "ref_str": "Buniello A, Suveges D, Cruz-Castillo C, Llinares MB, Cornu H, Lopez I (2025) Open Targets Platform: facilitating therapeutic hypotheses building in drug discovery. Nucleic Acids Res 53:D1467-D1475. https://doi.org/10.1093/nar/gkae1128"
+  },
+  {
+    "pmid": "38143258",
+    "intext": "Chen et al. 2024",
+    "ref_str": "Chen Y, Liu S, Gong W, Guo P, Xue F, Zhou X (2024) Protein-centric omics integration analysis identifies candidate plasma proteins for multiple autoimmune diseases. Hum Genet 143:1035-1048. https://doi.org/10.1007/s00439-023-02627-0"
+  },
+  {
+    "pmid": "34791404",
+    "intext": "Cunningham et al. 2022",
+    "ref_str": "Cunningham F, Allen JE, Allen J, Alvarez-Jarreta J, Amode MR, Armean IM (2022) Ensembl 2022. Nucleic Acids Res 50:D988-D995. https://doi.org/10.1093/nar/gkab1049"
+  },
+  {
+    "pmid": "37085628",
+    "intext": "Dang et al. 2023",
+    "ref_str": "Dang X, Song M, Lv L, Yang Y, Luo XJ (2023) Proteome-wide Mendelian randomization reveals the causal effects of immune-related plasma proteins on psychiatric disorders. Hum Genet 142:809-818. https://doi.org/10.1007/s00439-023-02562-0"
+  },
+  {
+    "pmid": "37794188",
+    "intext": "Eldjarn et al. 2023",
+    "ref_str": "Eldjarn GH, Ferkingstad E, Lund SH, Helgason H, Magnusson OT, Gunnarsdottir K (2023) Large-scale plasma proteomics comparisons through genetics and disease associations. Nature 622:348-358. https://doi.org/10.1038/s41586-023-06563-x"
+  },
+  {
+    "pmid": "30072576",
+    "intext": "Emilsson et al. 2018",
+    "ref_str": "Emilsson V, Ilkov M, Lamb JR, Finkel N, Gudmundsson EF, Pitts R (2018) Co-regulatory networks of human serum proteins link genetics to disease. Science 361:769-773. https://doi.org/10.1126/science.aaq1327"
+  },
+  {
+    "pmid": "34857953",
+    "intext": "Ferkingstad et al. 2021",
+    "ref_str": "Ferkingstad E, Sulem P, Atlason BA, Sveinbjornsson G, Magnusson MI, Styrmisdottir EL (2021) Large-scale integration of the plasma proteome with genetics and disease. Nat Genet 53:1712-1721. https://doi.org/10.1038/s41588-021-00978-w"
+  },
+  {
+    "pmid": "33045747",
+    "intext": "Ghoussaini et al. 2021",
+    "ref_str": "Ghoussaini M, Mountjoy E, Carmona M, Peat G, Schmidt EM, Hercules A (2021) Open Targets Genetics: systematic identification of trait-associated genes using large-scale genetics and functional genomics. Nucleic Acids Res 49:D1311-D1320. https://doi.org/10.1093/nar/gkaa840"
+  },
+  {
+    "pmid": "24830394",
+    "intext": "Giambartolomei et al. 2014",
+    "ref_str": "Giambartolomei C, Vukcevic D, Schadt EE, Franke L, Hingorani AD, Wallace C et al (2014) Bayesian test for colocalisation between pairs of genetic association studies using summary statistics. PLoS Genet 10:e1004383. https://doi.org/10.1371/journal.pgen.1004383"
+  },
+  {
+    "pmid": "32913098",
+    "intext": "GTEx Consortium 2020",
+    "ref_str": "GTEx Consortium (2020) The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science 369:1318-1330. https://doi.org/10.1126/science.aaz1776"
+  },
+  {
+    "pmid": "42308237",
+    "intext": "Jesse et al. 2026",
+    "ref_str": "Jesse M, Riet AE, Alasoo K (2026) Ultra-fast genetic colocalisation across millions of association signals. PLoS Genet 22:e1012209. https://doi.org/10.1371/journal.pgen.1012209"
+  },
+  {
+    "pmid": "37721944",
+    "intext": "Kerimov et al. 2023",
+    "ref_str": "Kerimov N, Tambets R, Hayhurst JD, Rahu I, Kolberg P, Raudvere U (2023) eQTL Catalogue 2023: New datasets, X chromosome QTLs, and improved detection and visualisation of transcript-level QTLs. PLoS Genet 19:e1010932. https://doi.org/10.1371/journal.pgen.1010932"
+  },
+  {
+    "pmid": "28433654",
+    "intext": "Kole et al. 2017",
+    "ref_str": "Kole D, Grella A, Dolivo D, Shumaker L, Hermans W, Dominko T (2017) High molecular weight FGF2 isoforms demonstrate canonical receptor-mediated activity and support human embryonic stem cell self-renewal. Stem Cell Res 21:106-116. https://doi.org/10.1016/j.scr.2017.04.006"
+  },
+  {
+    "pmid": "27126046",
+    "intext": "Li et al. 2016",
+    "ref_str": "Li YI, van de Geijn B, Raj A, Knowles DA, Petti AA, Golan D et al (2016) RNA splicing is a primary link between genetic variation and disease. Science 352:600-604. https://doi.org/10.1126/science.aad9417"
+  },
+  {
+    "pmid": "42548611",
+    "intext": "Li et al. 2026",
+    "ref_str": "Li X, Liu S, Qian D, Huang M, Na M, Mo Q (2026) Advancements in understanding and treating CXCL16/CXCR6 in tumors and in inflammatory diseases: a narrative review. Front Immunol 17:1802735. https://doi.org/10.3389/fimmu.2026.1802735"
+  },
+  {
+    "pmid": "27104977",
+    "intext": "Liu et al. 2016",
+    "ref_str": "Liu Y, Beyer A, Aebersold R (2016) On the Dependency of Cellular Protein Levels on mRNA Abundance. Cell 165:535-550. https://doi.org/10.1016/j.cell.2016.03.014"
+  },
+  {
+    "pmid": "26397022",
+    "intext": "Lykke-Andersen and Jensen 2015",
+    "ref_str": "Lykke-Andersen S, Jensen TH (2015) Nonsense-mediated mRNA decay: an intricate machinery that shapes transcriptomes. Nat Rev Mol Cell Biol 16:665-677. https://doi.org/10.1038/nrm4063"
+  },
+  {
+    "pmid": "34502376",
+    "intext": "Martín et al. 2021",
+    "ref_str": "Martín AI, Priego T, Moreno-Ruperez Á, González-Hedström D, Granado M, López-Calderón A (2021) IGF-1 and IGFBP-3 in Inflammatory Cachexia. Int J Mol Sci 22:9469. https://doi.org/10.3390/ijms22179469"
+  },
+  {
+    "pmid": "22293552",
+    "intext": "Mungall et al. 2012",
+    "ref_str": "Mungall CJ, Torniai C, Gkoutos GV, Lewis SE, Haendel MA (2012) Uberon, an integrative multi-species anatomy ontology. Genome Biol 13:R5. https://doi.org/10.1186/gb-2012-13-1-r5"
+  },
+  {
+    "pmid": "36399499",
+    "intext": "Ochoa et al. 2023",
+    "ref_str": "Ochoa D, Hercules A, Carmona M, Suveges D, Baker J, Malangone C (2023) The next-generation Open Targets Platform: reimagined, redesigned, rebuilt. Nucleic Acids Res 51:D1353-D1359. https://doi.org/10.1093/nar/gkac1046"
+  },
+  {
+    "pmid": "37756380",
+    "intext": "Quinn et al. 2023",
+    "ref_str": "Quinn C, Rico MC, Merali C, Barrero CA, Perez-Leal O, Mischley V et al (2023) Secreted folate receptor γ drives fibrogenesis in metabolic dysfunction-associated steatohepatitis by amplifying TGFβ signaling in hepatic stellate cells. Sci Transl Med 15:eade2966. https://doi.org/10.1126/scitranslmed.ade2966"
+  },
+  {
+    "pmid": "42102166",
+    "intext": "Reales et al. 2026",
+    "ref_str": "Reales G, Pullin JM, Manipur I, Vigorito E, Wallace C (2026) Design and interpretation of eQTL-GWAS colocalisation studies: Lessons from a large-scale evaluation. PLoS Genet 22:e1012141. https://doi.org/10.1371/journal.pgen.1012141"
+  },
+  {
+    "pmid": "32591531",
+    "intext": "Schmidt et al. 2020",
+    "ref_str": "Schmidt AF, Finan C, Gordillo-Marañón M, Asselbergs FW, Freitag DF, Patel RS (2020) Genetic drug target validation using Mendelian randomisation. Nat Commun 11:3255. https://doi.org/10.1038/s41467-020-16969-0"
+  },
+  {
+    "pmid": "7727426",
+    "intext": "Shen et al. 1995",
+    "ref_str": "Shen F, Wu M, Ross JF, Miller D, Ratnam M (1995) Folate receptor type gamma is primarily a secretory protein due to lack of an efficient signal for glycosylphosphatidylinositol modification: protein characterization and cell type specificity. Biochemistry 34:5660-5665. https://doi.org/10.1021/bi00016a042"
+  },
+  {
+    "pmid": "29875488",
+    "intext": "Sun et al. 2018",
+    "ref_str": "Sun BB, Maranville JC, Peters JE, Stacey D, Staley JR, Blackshaw J (2018) Genomic atlas of the human plasma proteome. Nature 558:73-79. https://doi.org/10.1038/s41586-018-0175-2"
+  },
+  {
+    "pmid": "37794186",
+    "intext": "Sun et al. 2023",
+    "ref_str": "Sun BB, Chiou J, Traylor M, Benner C, Hsu YH, Richardson TG (2023) Plasma proteomic associations with genetics and health in the UK Biobank. Nature 622:329-338. https://doi.org/10.1038/s41586-023-06592-6"
+  },
+  {
+    "pmid": "41540274",
+    "intext": "Tian et al. 2026",
+    "ref_str": "Tian B, Yu S, Zhang Q (2026) Regulation of gene expression by alternative polyadenylation in health and disease. Nat Rev Genet 27:385-404. https://doi.org/10.1038/s41576-025-00928-w"
+  },
+  {
+    "pmid": "41758221",
+    "intext": "Tibbe et al. 2026",
+    "ref_str": "Tibbe D, Holling T, Spohn M, Alawi M, Nampoothiri S, Kutsche K (2026) A homozygous synonymous variant in SMG5, encoding a nonsense-mediated mRNA decay factor, causes developmental delay with growth retardation and relative macrocephaly. Hum Genet 145:26. https://doi.org/10.1007/s00439-025-02813-2"
+  },
+  {
+    "pmid": "33152070",
+    "intext": "Tweedie et al. 2021",
+    "ref_str": "Tweedie S, Braschi B, Gray K, Jones TEM, Seal RL, Yates B et al (2021) Genenames.org: the HGNC and VGNC resources in 2021. Nucleic Acids Res 49:D939-D946. https://doi.org/10.1093/nar/gkaa980"
+  },
+  {
+    "pmid": "34475573",
+    "intext": "Võsa et al. 2021",
+    "ref_str": "Võsa U, Claringbould A, Westra HJ, Bonder MJ, Deelen P, Zeng B (2021) Large-scale cis- and trans-eQTL analyses identify thousands of genetic loci and polygenic scores that regulate blood gene expression. Nat Genet 53:1300-1310. https://doi.org/10.1038/s41588-021-00913-z"
+  },
+  {
+    "pmid": "32310995",
+    "intext": "Wallace 2020",
+    "ref_str": "Wallace C (2020) Eliciting priors and relaxing the single causal variant assumption in colocalisation analyses. PLoS Genet 16:e1008720. https://doi.org/10.1371/journal.pgen.1008720"
+  },
+  {
+    "pmid": "34587156",
+    "intext": "Wallace 2021",
+    "ref_str": "Wallace C (2021) A more accurate method for colocalisation analysis allowing for multiple causal variants. PLoS Genet 17:e1009440. https://doi.org/10.1371/journal.pgen.1009440"
+  },
+  {
+    "pmid": "9547271",
+    "intext": "Wang et al. 1998",
+    "ref_str": "Wang H, Ross JF, Ratnam M (1998) Structure and regulation of a polymorphic gene encoding folate receptor type gamma/gamma'. Nucleic Acids Res 26:2132-2142. https://doi.org/10.1093/nar/26.9.2132"
+  },
+  {
+    "pmid": "37640912",
+    "intext": "Willett et al. 2023",
+    "ref_str": "Willett JDS, Lu T, Nakanishi T, Yoshiji S, Butler-Laporte G, Zhou S et al (2023) Colocalization of expression transcripts with COVID-19 outcomes is rare across cell states, cell types and organs. Hum Genet 142:1461-1476. https://doi.org/10.1007/s00439-023-02590-w"
+  },
+  {
+    "pmid": "40560388",
+    "intext": "Zhao and Ma 2025",
+    "ref_str": "Zhao C, Ma K (2025) Unraveling potential reporting bias in Mendelian randomization studies. Hum Genet 144:899-900. https://doi.org/10.1007/s00439-025-02759-5"
+  },
+  {
+    "pmid": "39495296",
+    "intext": "Zhao et al. 2025",
+    "ref_str": "Zhao QG, Ma XL, Xu Q, Song ZT, Bu F, Li K (2025) Integrative analysis of transcriptome and proteome wide association studies prioritized functional genes for obesity. Hum Genet 144:31-41. https://doi.org/10.1007/s00439-024-02714-w"
+  },
+  {
+    "pmid": "42406129",
+    "intext": "Zhou et al. 2026",
+    "ref_str": "Zhou Y, Zhang Q, He Q, Yang G, Li H, An Y (2026) A novel pathogenic synonymous DHCR7 variant unveiled by aberrant splicing in Smith-Lemli-Opitz syndrome. Hum Genet 145:59. https://doi.org/10.1007/s00439-026-02853-2"
+  },
+  {
+    "pmid": "35853082",
+    "intext": "Zou et al. 2022",
+    "ref_str": "Zou Y, Carbonetto P, Wang G, Stephens M (2022) Fine-mapping from summary data with the \"Sum of Single Effects\" model. PLoS Genet 18:e1010299. https://doi.org/10.1371/journal.pgen.1010299"
+  }
+]
