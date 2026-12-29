@@ -896,3 +896,4 @@ def run_all_analysis(
     )
 
     return stats
+
