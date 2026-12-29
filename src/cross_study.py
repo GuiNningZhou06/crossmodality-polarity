@@ -487,3 +487,325 @@ def compute_cross_study_polarity(
         'layers': all_layers,
         'dual_polarity': dual_res,
     }
+
+
+def _connected_component_count(entities: list, items_fn) -> int:
+    """Count connected components under shared-item union (deterministic union-find)."""
+    parent = {e: e for e in entities}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    item_owner = {}
+    for e in entities:
+        for s in sorted(items_fn(e)):
+            if s in item_owner:
+                ra, rb = find(e), find(item_owner[s])
+                if ra != rb:
+                    parent[rb] = ra
+            else:
+                item_owner[s] = e
+    roots = {find(e) for e in entities}
+    return len(roots)
+
+
+def compute_cross_study_robustness(
+    pairs: pd.DataFrame,
+    txp: pd.DataFrame,
+    tdir: Path,
+    n_perm: int = DEFAULT_N_PERM,
+    seed: int = DEFAULT_SEED,
+) -> dict:
+    """Cross-platform Olink-SomaScan concordance, locus independence, and robustness benchmarks.
+
+    Exports Table S12 source CSVs:
+      - esm_table_s12a_cross_platform_concordance.csv (5 rows)
+      - esm_table_s12b_locus_independence.csv (3 rows)
+      - esm_table_s12c_cross_study_robustness_effect_sizes.csv (4 rows)
+    """
+    from scipy import optimize, special, stats as scipy_stats
+
+    tdir = Path(tdir)
+    tdir.mkdir(parents=True, exist_ok=True)
+
+    # ---- 1. Cross-platform pQTL directional concordance ----
+    per_sp = pairs.groupby(['studyId', 'pqtl_projectId'], as_index=False).agg(
+        is_opp=('is_opp', 'first'),
+        n_opp_vals=('is_opp', 'nunique'),
+        mol_class=('mol_class', 'first'),
+        pqtl_studyId=('pqtl_studyId', 'first'),
+    )
+    assert int(per_sp['n_opp_vals'].max()) == 1, 'is_opp varies within (studyId, pqtl_projectId)'
+    piv = per_sp.pivot(index='studyId', columns='pqtl_projectId', values='is_opp')
+    both = piv[['UKB_PPP_EUR', 'Sun_2018']].dropna()
+    cls_map = per_sp.drop_duplicates('studyId').set_index('studyId')['mol_class']
+    n_dual_pqtl = int((pairs.groupby('studyId')['pqtl_studyId'].nunique() > 1).sum())
+
+    agree_mask = both['UKB_PPP_EUR'] == both['Sun_2018']
+    n_agree = int(agree_mask.sum())
+    n_tot = int(len(both))
+    lo_c, hi_c = wilson_ci(n_agree, n_tot)
+    p_binom = float(scipy_stats.binomtest(n_agree, n_tot, p=0.5, alternative='greater').pvalue)
+    n_both_con = int(((both['UKB_PPP_EUR'] == 0) & (both['Sun_2018'] == 0)).sum())
+    n_both_opp = int(((both['UKB_PPP_EUR'] == 1) & (both['Sun_2018'] == 1)).sum())
+
+    s12a_rows = [{
+        'stratum': 'All dual-platform signals',
+        'n_agree': n_agree, 'n_paired': n_tot,
+        'pct': 100.0 * n_agree / n_tot,
+        'wilson_ci_lo_pct': 100.0 * lo_c, 'wilson_ci_hi_pct': 100.0 * hi_c,
+        'P_exact_binomial_p0_5': p_binom,
+        'note': 'Single pre-specified cross-platform test (m = 1, outside BH families)',
+    }]
+    by_class = []
+    for cls in ['gene_level_ge', 'tx_isoform', 'exon', 'eqtl_other']:
+        idx = cls_map.loc[both.index]
+        sub = both[idx == cls]
+        n_c = int(len(sub))
+        n_a = int((sub['UKB_PPP_EUR'] == sub['Sun_2018']).sum())
+        l_c, h_c = wilson_ci(n_a, n_c)
+        s12a_rows.append({
+            'stratum': cls,
+            'n_agree': n_a, 'n_paired': n_c,
+            'pct': 100.0 * n_a / n_c if n_c else None,
+            'wilson_ci_lo_pct': 100.0 * l_c if n_c else None,
+            'wilson_ci_hi_pct': 100.0 * h_c if n_c else None,
+            'P_exact_binomial_p0_5': None,
+            'note': 'Descriptive stratum breakdown of the single overall test',
+        })
+        by_class.append({
+            'mol_class': cls, 'n_agree': n_a, 'n': n_c,
+            'pct': 100.0 * n_a / n_c if n_c else None,
+            'ci_lo_pct': 100.0 * l_c if n_c else None,
+            'ci_hi_pct': 100.0 * h_c if n_c else None,
+        })
+    pd.DataFrame(s12a_rows).to_csv(tdir / 'esm_table_s12a_cross_platform_concordance.csv', index=False)
+
+    # ---- 2. Locus independence via connected components ----
+    enst_leads = txp.groupby('enst')['leadLocusId'].apply(set).to_dict()
+    enst_gwas = txp.groupby('enst')['leftLocusId'].apply(set).to_dict()
+    tx_st = txp.groupby(['enst', 'studyId'], as_index=False).agg(is_opp=('is_opp', 'first'))
+    enst_k = tx_st.groupby('enst')['studyId'].count()
+    k2_ensts = sorted(enst_k[enst_k >= 2].index.tolist())
+
+    enst_gene = txp.groupby('enst')['geneId'].first().to_dict()
+    enst_dir = tx_st.groupby('enst')['is_opp'].first().to_dict()
+    gene_ensts: dict[str, list[str]] = {}
+    for e in sorted(enst_gene):
+        gene_ensts.setdefault(str(enst_gene[e]), []).append(str(e))
+
+    m42 = sorted([g for g, es in gene_ensts.items() if len(es) >= 2])
+    dual34 = sorted([g for g in m42 if len({int(enst_dir[e]) for e in gene_ensts[g]}) == 2])
+    g_leads = {g: set().union(*[enst_leads[e] for e in gene_ensts[g]]) for g in m42}
+    g_gwas = {g: set(txp.loc[txp['geneId'] == g, 'leftLocusId'].astype(str)) for g in m42}
+    enst_leads_s = {e: set(v) for e, v in enst_leads.items()}
+    enst_gwas_s = {e: set(v) for e, v in enst_gwas.items()}
+
+    s12b_rows = []
+    li_out = {}
+    configs = [
+        ('cross_study_ensts', 'Cross-study ENSTs (k_study >= 2)', k2_ensts,
+         lambda e: enst_leads_s[e], lambda e: enst_gwas_s[e], len(k2_ensts), len(k2_ensts)),
+        ('multi_enst_genes', 'Multi-ENST genes (B2 primary denominator)', m42,
+         lambda g: g_leads[g], lambda g: g_gwas[g], len(m42), len(m42)),
+        ('dual_genes', 'Dual-polarity genes (B2 observed dual)', dual34,
+         lambda g: g_leads[g], lambda g: g_gwas[g], len(dual34), len(dual34)),
+    ]
+    for key, label, ents, lf, gf, exp_ll, exp_gw in configs:
+        ents = list(ents)
+        n_e = len(ents)
+        ll_n = _connected_component_count(ents, lf)
+        gw_n = _connected_component_count(ents, gf)
+        un_n = _connected_component_count(ents, lambda x: lf(x) | gf(x))
+        if key == 'cross_study_ensts':
+            n_genes_val = int(len({enst_gene[e] for e in ents}))
+        else:
+            n_genes_val = int(n_e)
+        s12b_rows.append({
+            'stratum': label, 'n_entities': n_e, 'n_distinct_geneIds': n_genes_val,
+            'leadLocusId_clusters': ll_n, 'gwas_anchor_clusters': gw_n, 'union_graph_clusters': un_n,
+        })
+        li_out[key] = {
+            'label': label, 'n_entities': n_e, 'n_distinct_geneIds': n_genes_val,
+            'leadLocusId_clusters': ll_n, 'gwas_anchor_clusters': gw_n, 'union_graph_clusters': un_n,
+        }
+    pd.DataFrame(s12b_rows).to_csv(tdir / 'esm_table_s12b_locus_independence.csv', index=False)
+
+    # ---- 3. Non-parametric label permutation on ENST study slots ----
+    enst_st = tx_st.groupby('enst')['is_opp'].apply(lambda s: np.array(sorted(s), dtype=int)).to_dict()
+    ensts_sorted = sorted(enst_st)
+    ks = np.array([len(enst_st[e]) for e in ensts_sorted], dtype=int)
+    labels_flat = np.concatenate([enst_st[e] for e in ensts_sorted])
+    offsets = np.concatenate([[0], np.cumsum(ks)[:-1]])
+    k2_mask = ks >= 2
+
+    obs_sum = np.add.reduceat(labels_flat, offsets)
+    obs_pure_k2 = int(np.sum((obs_sum[k2_mask] == 0) | (obs_sum[k2_mask] == ks[k2_mask])))
+    obs_conc_pairs = 0
+    obs_tot_pairs = 0
+    for e in k2_ensts:
+        v = enst_st[e]
+        k = len(v)
+        c1 = int(v.sum())
+        obs_conc_pairs += (c1 * (c1 - 1) // 2) + ((k - c1) * (k - c1 - 1) // 2)
+        obs_tot_pairs += k * (k - 1) // 2
+
+    rng = np.random.default_rng(seed)
+    pure_k2_sim = np.empty(n_perm, dtype=int)
+    conc_pairs_sim = np.empty(n_perm, dtype=float)
+    for b in range(n_perm):
+        perm = rng.permutation(labels_flat)
+        s = np.add.reduceat(perm, offsets)
+        pure_mask = (s == 0) | (s == ks)
+        pure_k2_sim[b] = pure_mask[k2_mask].sum()
+        c_part = (s[k2_mask] * (s[k2_mask] - 1) // 2) + (
+            (ks[k2_mask] - s[k2_mask]) * (ks[k2_mask] - s[k2_mask] - 1) // 2
+        )
+        conc_pairs_sim[b] = c_part.sum() / obs_tot_pairs
+
+    n_exc_pure = int(np.sum(pure_k2_sim >= obs_pure_k2))
+    p_perm_pure = (1.0 + n_exc_pure) / (n_perm + 1.0)
+    obs_conc_rate = obs_conc_pairs / obs_tot_pairs
+    p_pool = float(labels_flat.sum() / len(labels_flat))
+    exp_conc_rate = p_pool ** 2 + (1.0 - p_pool) ** 2
+    n_exc_conc = int(np.sum(conc_pairs_sim >= obs_conc_rate - 1e-15))
+    p_perm_conc = (1.0 + n_exc_conc) / (n_perm + 1.0)
+    c_lo, c_hi = wilson_ci(obs_conc_pairs, obs_tot_pairs)
+    pi_pure = [float(x) for x in np.percentile(pure_k2_sim, [2.5, 97.5])]
+    pi_conc = [float(x) for x in np.percentile(conc_pairs_sim, [2.5, 97.5])]
+
+    # ---- 4. Beta-binomial ICC (effect-size model for intracluster correlation) ----
+    # All ENSTs are pure (x_j = 0 or k_j), so the boundary rho -> 1 limit is exact:
+    # P(x=0) = 1 - pi, P(x=k) = pi with no mixed outcomes; MLE pi = n_opp_enst / n_enst, rho = 1.
+    x_arr = np.array([int(enst_st[e].sum()) for e in ensts_sorted], dtype=float)
+    k_arr = np.array([len(enst_st[e]) for e in ensts_sorted], dtype=float)
+    n_enst_tot = int(len(k_arr))
+    assert bool(np.all((x_arr == 0) | (x_arr == k_arr))), 'Mixed ENST encountered in beta-binomial limit MLE'
+    n_opp_enst = int(np.sum(x_arr == k_arr))
+    n_con_enst = int(np.sum(x_arr == 0))
+    p_bound = n_opp_enst / n_enst_tot
+    ll_rho1 = n_con_enst * math.log(1.0 - p_bound) + n_opp_enst * math.log(p_bound)
+    nll_star = -ll_rho1
+    comb_log = special.gammaln(k_arr + 1) - special.gammaln(x_arr + 1) - special.gammaln(k_arr - x_arr + 1)
+
+    def neg_ll_given_rho_mean(rho: float, p_m: float) -> float:
+        if rho >= 1.0 - 1e-12:
+            return nll_star + 0.0 if abs(p_m - p_bound) < 1e-12 else -(
+                float(np.sum(np.where(x_arr == 0, np.log(1.0 - p_m), 0.0)))
+                + float(np.sum(np.where(x_arr == k_arr, np.log(p_m), 0.0)))
+            )
+        m0 = 1.0 / rho - 1.0
+        a0, b0 = m0 * p_m, m0 * (1.0 - p_m)
+        return -float(np.sum(comb_log + special.betaln(x_arr + a0, k_arr - x_arr + b0) - special.betaln(a0, b0)))
+
+    def prof_nll(rho: float) -> float:
+        if rho >= 1.0 - 1e-12:
+            return nll_star
+        r = optimize.minimize_scalar(
+            lambda lm: neg_ll_given_rho_mean(rho, 1.0 / (1.0 + math.exp(-lm))),
+            bounds=(-4.0, 4.0), method='bounded', options={'xatol': 1e-13},
+        )
+        return float(r.fun)
+
+    thresh = nll_star + 0.5 * float(scipy_stats.chi2.ppf(0.95, 1))
+    root_lo = float(optimize.brentq(lambda r: prof_nll(r) - thresh, 0.5, 0.999999, xtol=1e-12))
+
+    s12c_rows = [
+        {
+            'benchmark': 'Non-parametric label permutation: pure ENSTs (k_study >= 2)',
+            'observed': f'{obs_pure_k2}/{len(k2_ensts)} pure',
+            'null_reference': f'{float(pure_k2_sim.mean()):.2f} expected (95% PI {int(pi_pure[0])}-{int(pi_pure[1])})',
+            'effect_size': f'{(obs_pure_k2 - float(pure_k2_sim.mean())) / len(k2_ensts) * 100.0:+.2f} pp over simulated mean',
+            'P_value': p_perm_pure,
+            'method': f'Permuting {len(labels_flat)} study-level labels across fixed ENST slots, {n_perm} permutations, Phipson-Smyth (seed {seed})',
+        },
+        {
+            'benchmark': 'Pairwise cross-study directional agreement (k_study >= 2 ENSTs)',
+            'observed': f'{obs_conc_pairs}/{obs_tot_pairs} ({100.0 * obs_conc_rate:.2f}%)',
+            'null_reference': f'{100.0 * exp_conc_rate:.2f}% under independent pool p = {p_pool:.4f}',
+            'effect_size': f'{(obs_conc_rate - exp_conc_rate) * 100.0:+.2f} pp',
+            'P_value': p_perm_conc,
+            'method': f'Same non-parametric label permutation; Wilson 95% CI {100.0 * c_lo:.2f}-{100.0 * c_hi:.2f}% (descriptive)',
+        },
+        {
+            'benchmark': 'Beta-binomial intraclass correlation (ICC rho, all ENSTs)',
+            'observed': '1.000 (boundary MLE)',
+            'null_reference': f'Cross-ENST equal-weight marginal opposite fraction pi = {p_bound:.4f} ({n_opp_enst}/{n_enst_tot})',
+            'effect_size': f'ICC rho = 1.000 (profile-LR 95% CI {round(root_lo, 4):.3f}-1.000)',
+            'P_value': None,
+            'method': 'Profile likelihood-ratio 95% CI (chi-square df=1 threshold); descriptive effect-size model, not a null test of label exchangeability',
+        },
+        {
+            'benchmark': 'Cross-platform Olink-SomaScan concordance (50 dual-platform signals)',
+            'observed': f'{n_agree}/{n_tot} ({100.0 * n_agree / n_tot:.2f}%)',
+            'null_reference': '50.00% random agreement baseline',
+            'effect_size': f'Observed proportion {100.0 * n_agree / n_tot:.2f}% (Wilson 95% CI {100.0 * lo_c:.2f}-{100.0 * hi_c:.2f}%)',
+            'P_value': p_binom,
+            'method': 'One-sided exact binomial test H0: concordance <= 0.5; single pre-specified test (m = 1, outside BH families)',
+        },
+    ]
+    pd.DataFrame(s12c_rows).to_csv(tdir / 'esm_table_s12c_cross_study_robustness_effect_sizes.csv', index=False)
+
+    return {
+        'meta': {
+            'seed': int(seed),
+            'n_perm': int(n_perm),
+            'olink_project': 'UKB_PPP_EUR',
+            'soma_project': 'Sun_2018',
+            'null_platform_consistency': 0.5,
+            'bh_note': 'Cross-platform exact binomial test is a single pre-specified test (m = 1) outside existing BH families.',
+        },
+        'cross_platform': {
+            'n_dual_pqtl_study_signals': n_dual_pqtl,
+            'n_dual_platform_signals': n_tot,
+            'n_agree': n_agree,
+            'agree_pct': 100.0 * n_agree / n_tot,
+            'ci_lo_pct': 100.0 * lo_c,
+            'ci_hi_pct': 100.0 * hi_c,
+            'n_both_concordant': n_both_con,
+            'n_both_opposite': n_both_opp,
+            'P_exact_binomial_vs_half': p_binom,
+            'by_class': by_class,
+        },
+        'locus_independence': li_out,
+        'cross_study_nonparam': {
+            'n_slots_tx_study': int(len(labels_flat)),
+            'n_opp_slots': int(labels_flat.sum()),
+            'pool_opp_rate': p_pool,
+            'k2_n_ensts': int(k2_mask.sum()),
+            'obs_pure_k2': obs_pure_k2,
+            'sim_expected_pure_k2': float(pure_k2_sim.mean()),
+            'sim_pi2_5_pure_k2': pi_pure[0],
+            'sim_pi97_5_pure_k2': pi_pure[1],
+            'n_perm_pure_ge_obs': n_exc_pure,
+            'P_perm_pure_ps': p_perm_pure,
+            'obs_conc_pairs': int(obs_conc_pairs),
+            'tot_study_pairs_k2': int(obs_tot_pairs),
+            'obs_conc_pair_rate': obs_conc_rate,
+            'obs_conc_pair_ci_lo_pct': 100.0 * c_lo,
+            'obs_conc_pair_ci_hi_pct': 100.0 * c_hi,
+            'null_expected_conc_pair_rate': exp_conc_rate,
+            'null_expected_conc_pair_pct': 100.0 * exp_conc_rate,
+            'excess_conc_pair_pp': (obs_conc_rate - exp_conc_rate) * 100.0,
+            'sim_mean_conc_pair_rate': float(conc_pairs_sim.mean()),
+            'sim_pi2_5_conc_pair_rate': pi_conc[0],
+            'sim_pi97_5_conc_pair_rate': pi_conc[1],
+            'n_perm_conc_ge_obs': n_exc_conc,
+            'P_perm_conc_ps': p_perm_conc,
+        },
+        'beta_binomial_icc': {
+            'n_ensts': n_enst_tot,
+            'n_pure_concordant_ensts': n_con_enst,
+            'n_pure_opposite_ensts': n_opp_enst,
+            'mle_mean_pi': p_bound,
+            'mle_icc_rho': 1.0,
+            'profile_lr_ci_lo': round(root_lo, 6),
+            'profile_lr_ci_hi': 1.0,
+            'neg_log_lik_at_mle': nll_star,
+            'ci_method': 'Profile likelihood-ratio 95% CI with boundary limit likelihood at rho = 1 (exact for all-pure ENSTs); rounded to 6 decimals for deterministic cross-platform serialization',
+            'role': 'Effect-size estimate of intraclass directional correlation across studies, not a null test against label exchangeability',
+        },
+    }

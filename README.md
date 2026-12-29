@@ -33,7 +33,7 @@ The bundled `data/` directory contains the cross-checked pair table (`matched_pa
 ## Requirements and installation
 
 - Python >= 3.10
-- Dependencies listed in `requirements.txt`: `numpy`, `pandas`, `scipy`, `statsmodels`, `duckdb`, `pyarrow`, `matplotlib`, `Pillow`.
+- Dependencies listed in `requirements.txt` (exact versions pinned for deterministic cross-platform reproduction of both statistics and figure pixels): `numpy==2.6.0`, `pandas==3.1.2`, `scipy==1.18.1`, `statsmodels==0.15.0`, `duckdb==2.0.1`, `pyarrow==27.0.0`, `matplotlib==3.11.2`, `Pillow==13.0.0`.
 
 ```bash
 python3 -m venv .venv
@@ -49,7 +49,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-Outputs are written to `results/` (`statistics.json`, `verification_report.json`, `run_metadata.json`, `tables/*.csv`) and `figures/` (`Fig1`–`Fig6` and `FigS1`–`FigS2` as 600 dpi LZW TIFF and PNG files). This single command reproduces **all** primary results, all cluster-robust and study-signal sensitivity analyses (Tables S10a–S10c), cross-study polarity purity and dual-polarity enrichment tests (Table S11a–S11d), main Table 3 (the 9 study-signal-validated genes) and all figures; no separate sensitivity script is required.
+Outputs are written to `results/` (`statistics.json`, `verification_report.json`, `run_metadata.json`, `tables/*.csv`) and `figures/` (`Fig1`–`Fig6` and `FigS1`–`FigS2` as 600 dpi LZW TIFF and PNG files). This single command reproduces **all** primary results, all cluster-robust and study-signal sensitivity analyses (Tables S10a–S10c), cross-study polarity purity and dual-polarity enrichment tests (Table S11a–S11d), cross-platform Olink–SomaScan concordance, locus-independence and non-parametric/ICC robustness benchmarks (Table S12a–S12c), main Table 3 (the 9 study-signal-validated genes) and all figures; no separate sensitivity script is required.
 
 ### 2. Full end-to-end path from raw Open Targets Parquet (~3–4 minutes)
 
@@ -98,6 +98,7 @@ python -m src.prepare_data.fetch_folr3_data --out-dir data/folr3/rebuilt
   4. GTEx whole-blood single-biosample comparisons vs pure ge: **m = 3**.
   5. Cross-study polarity purity tests (exact Poisson-binomial upper tail on pure-entity counts with pool opposite rates estimated empirically per stratum type, plus 20,000-replicate parametric Monte Carlo cross-checks with Phipson–Smyth correction; entities with only one study are structurally pure and excluded from cross-study denominators): **m = 7** pre-specified strata (ENST with `k_study >= 2`, `k_study == 2`, `k_study >= 3` and `k_project >= 2`; exon intervals with `k_study >= 2`, `k_study == 2` and `k_study >= 3`). Two additional cross-biosample context strata (`k_biosample >= 2` for ENST and exon intervals) are descriptive and outside the m = 7 family. Dual-polarity gene enrichment is one single label-permutation test (20,000 permutations of the 64 concordant : 98 opposite pure ENST labels, one-sided Phipson–Smyth P, primary proportion denominator = the 42 genes with >=2 ENSTs, full denominator = all 94 genes also reported). Exported as `esm_table_s11a_cross_study_tests.csv`, `esm_table_s11b_dual_enrichment_summary.csv`, `esm_table_s11c_dual_gene_status_94.csv` and `esm_table_s11d_entity_study_purity_581.csv`.
   6. Per-gene study-signal comparisons (one vote per `(studyId, leadLocusId)`; mutually exclusive non-ge vs pure ge in genes non-empty in both layers): **m = 141** (primary per-gene inferential family). This yields 9 genes with `q_sig < 0.05` (NQO2, RPA2, PRKAB1, M6PR, CTSH, IDUA, LSP1, TIMM10, USP28), all higher in non-ge and also passing pair-level BH q < 0.05. Per-gene pair-level tests (m = 141, 26 significant) are retained as descriptive reference only (`esm_table_s10a_study_signal_gene_tests.csv`, column `q_pair`, and `pair_level_hotspot_top10_internal.csv`).
+   - Additional pre-specified validation benchmarks (outside the BH families above; exported as Table S12a–S12c CSVs): (a) cross-platform Olink (UKB_PPP_EUR) versus SomaScan (Sun_2018) directional concordance over the 50 QTL `studyId` units paired to both platforms, tested by one single pre-specified one-sided exact binomial test against a 0.5 agreement baseline (m = 1, with per-class Wilson 95% CIs reported descriptively); (b) locus-independence connected-component counts across shared `leadLocusId` and shared GWAS `leftLocusId` (union graph); (c) non-parametric label-permutation cross-check of cross-study purity (20,000 permutations shuffling all 1,031 study-level ENST `is_opp` labels across fixed per-ENST study slots, seed 20261229, Phipson–Smyth P, cross-checking the parametric Poisson-binomial result without distributional assumptions) and pairwise cross-study directional agreement; (d) beta-binomial intraclass correlation coefficient (ICC rho) estimated as an effect-size model of cross-study directional clustering (with exact boundary limit likelihood at rho = 1 for the all-pure ENST set and profile likelihood-ratio 95% CI; descriptive effect size, not a null test of label exchangeability).
 - **Non-parametric tests**: Mann–Whitney U tests are two-sided and accompanied by rank-biserial correlation (`r_rb = 2U/(n1*n2) - 1`) and median difference with fixed-seed bootstrap 95% confidence intervals (`n_boot = 10,000`).
 - **Candidate biosample terminology**: `n_biosamples_opp` is the number of biosamples containing at least one reverse pure-ge pair and `n_biosamples_tested` is the number of biosamples with pure-ge measurements for that gene. Among genes with at least 5 reverse pure-ge pairs (`opp_ge >= 5`, 14 genes in total), the 9 genes with `n_biosamples_opp >= 2` form the `cross_biosample` set (main Table 4). The remaining 5 genes have `n_biosamples_opp == 1` and are labelled `single_biosample_reverse_restricted` (reversals restricted to one biosample): NHERF2 (tested in 1 biosample only; 56/56), TBCA (tested in 2; 9/31), CD72 (tested in 2; 8/12), SELL (tested in 5; 5/145) and LSP1 (tested in 15; 40/1,916). Both the summary and the complete per-biosample details for all 14 genes are exported in `esm_all_ge_opp5_candidates.csv` and `esm_table_s9_candidate_biosample_details.csv` (Table S9).
 
@@ -105,8 +106,8 @@ python -m src.prepare_data.fetch_folr3_data --out-dir data/folr3/rebuilt
 
 Every run executes two layers of verification in `src/known_ground_truth.py` and `src/verify_results.py`:
 
-1. **541 consistency and ground-truth assertions** against cross-checked constants (exact sample sizes, 2×2 cell counts, odds ratios `ad/bc`, confidence intervals, Fisher P values, BH q values and family sizes `m`, gene-cluster-robust OR/CIs/P values, study-signal per-gene gene sets, GWAS anchor metadata, exon and intron coordinates, CSV row counts and gene sets), plus a `statsmodels.stats.multitest.multipletests` BH recount on Table S8.
-2. **Recursive tolerance diff** (`rtol=1e-12`, `atol=1e-15`) of all **2898** leaf values in `statistics.json` against `data/expected_snapshot.json`, plus a canonical SHA-256 digest over the JSON structure (`ee6b84b855e7313efae4b7c47393c16972e68fec8ac3a151bbbeab988e4f39c8`).
+1. **584 consistency and ground-truth assertions** against cross-checked constants (exact sample sizes, 2×2 cell counts, odds ratios `ad/bc`, confidence intervals, Fisher P values, BH q values and family sizes `m`, gene-cluster-robust OR/CIs/P values, study-signal per-gene gene sets, GWAS anchor metadata, exon and intron coordinates, CSV row counts and gene sets), plus a `statsmodels.stats.multitest.multipletests` BH recount on Table S8.
+2. **Recursive tolerance diff** (`rtol=1e-12`, `atol=1e-15`) of all **2988** leaf values in `statistics.json` against `data/expected_snapshot.json`, plus a canonical SHA-256 digest over the JSON structure (`6a914a9bf7e416cb869a1008ba064d61d4a2f5ef4dee8ec157237baf51a689c6`).
 
 ## Repository layout
 
@@ -123,7 +124,7 @@ Every run executes two layers of verification in `src/known_ground_truth.py` and
 │   ├── stats_utils.py             # Wilson CI, Fisher + HA reporting, RR CI, BH, MW effect sizes
 │   ├── analysis.py                # Main statistical analyses and table exports
 │   ├── sensitivity.py             # Cluster-robust GLMs, study-signal m=141 tests and Table S10 exports
-│   ├── cross_study.py             # Cross-study Poisson-binomial purity & dual-polarity permutation tests (Table S11)
+│   ├── cross_study.py             # Cross-study purity, dual-polarity and cross-platform robustness tests (Tables S11–S12)
 │   ├── plot_style.py              # Fixed 174 mm figure geometry, fonts and mathtext helpers
 │   ├── figures.py                 # Main Fig. 1–6 and supplementary Fig. S1–S2 rendering
 │   ├── known_ground_truth.py      # Hard-coded ground-truth and consistency assertions

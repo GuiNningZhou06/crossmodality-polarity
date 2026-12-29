@@ -634,4 +634,65 @@ def verify_ground_truth(stats: dict, tables_dir: Path | str | None = None) -> di
     ck += _eq((w_fol['lead_ge_ref'], w_fol['lead_ge_alt'], w_fol['lead_tx_ref'], w_fol['lead_tx_alt']), ('CTA', 'C', 'CTA', 'C'), 'FOLR3 rs1278032834 REF=CTA ALT=C coding in ge and tx')
     ck += _eq(w_fol['lead_ge_variant'], 'chr11_72139110_CTA_C', 'FOLR3 lead variant ID chr11_72139110_CTA_C')
 
+    # Route A robustness benchmarks: cross-platform concordance, locus independence, non-parametric checks and ICC
+    cr = stats['cross_study_robustness']
+    cp = cr['cross_platform']
+    ck += _eq((cr['meta']['seed'], cr['meta']['n_perm'], cr['meta']['null_platform_consistency']), (20261229, 20000, 0.5), 'CR meta seed/perm/null baseline')
+    ck += _eq((cp['n_dual_pqtl_study_signals'], cp['n_dual_platform_signals'], cp['n_agree']), (50, 50, 50), 'CR cross-platform 50/50 denominators')
+    ck += _close(cp['agree_pct'], 100.0, 'CR cross-platform agree_pct', rel=0.0, abs_tol=1e-12)
+    ck += _close(cp['ci_lo_pct'], 92.86524008666413, 'CR cross-platform Wilson CI lo pct', rel=1e-12, abs_tol=1e-12)
+    ck += _close(cp['ci_hi_pct'], 100.0, 'CR cross-platform Wilson CI hi pct', rel=0.0, abs_tol=1e-12)
+    ck += _eq((cp['n_both_concordant'], cp['n_both_opposite']), (44, 6), 'CR cross-platform both-con / both-opp counts')
+    ck += _close(cp['P_exact_binomial_vs_half'], 8.881784197001252e-16, 'CR cross-platform exact binomial P vs 0.5', rel=1e-12, abs_tol=0.0)
+    bcls = {d['mol_class']: d for d in cp['by_class']}
+    ck += _eq([(d['mol_class'], d['n_agree'], d['n']) for d in cp['by_class']], [
+        ('gene_level_ge', 16, 16), ('tx_isoform', 20, 20), ('exon', 13, 13), ('eqtl_other', 1, 1)
+    ], 'CR cross-platform by_class (16, 20, 13, 1)')
+    ck += _close(bcls['gene_level_ge']['ci_lo_pct'], 80.63923194655638, 'CR cross-platform ge CI lo', rel=1e-11, abs_tol=1e-11)
+    ck += _close(bcls['tx_isoform']['ci_lo_pct'], 83.88748419471806, 'CR cross-platform tx CI lo', rel=1e-11, abs_tol=1e-11)
+    ck += _close(bcls['exon']['ci_lo_pct'], 77.19046276458001, 'CR cross-platform exon CI lo', rel=1e-11, abs_tol=1e-11)
+    ck += _close(bcls['eqtl_other']['ci_lo_pct'], 20.65493143773445, 'CR cross-platform other CI lo', rel=1e-11, abs_tol=1e-11)
+
+    li = cr['locus_independence']
+    ck += _eq(tuple(li['cross_study_ensts'][k] for k in ('n_entities', 'n_distinct_geneIds', 'leadLocusId_clusters', 'gwas_anchor_clusters', 'union_graph_clusters')), (81, 53, 81, 53, 53), 'CR locus clusters cross-study ENSTs')
+    ck += _eq(tuple(li['multi_enst_genes'][k] for k in ('n_entities', 'n_distinct_geneIds', 'leadLocusId_clusters', 'gwas_anchor_clusters', 'union_graph_clusters')), (42, 42, 42, 42, 42), 'CR locus clusters multi-ENST genes')
+    ck += _eq(tuple(li['dual_genes'][k] for k in ('n_entities', 'n_distinct_geneIds', 'leadLocusId_clusters', 'gwas_anchor_clusters', 'union_graph_clusters')), (34, 34, 34, 34, 34), 'CR locus clusters dual genes')
+    ck += _eq((li['multi_enst_genes']['leadLocusId_clusters'] == li['multi_enst_genes']['n_entities']), True, 'CR multi-ENST genes fully independent loci')
+
+    cn = cr['cross_study_nonparam']
+    ck += _eq((cn['n_slots_tx_study'], cn['n_opp_slots'], cn['k2_n_ensts']), (1031, 672, 81), 'CR nonparam slots/opp/k2 totals')
+    ck += _close(cn['pool_opp_rate'], 672 / 1031, 'CR nonparam pool opp rate', rel=1e-12, abs_tol=1e-15)
+    ck += _eq(cn['obs_pure_k2'], 81, 'CR nonparam obs pure k2')
+    ck += _close(cn['sim_expected_pure_k2'], 16.7804, 'CR nonparam simulated expected pure count', rel=1e-11, abs_tol=1e-9)
+    ck += _eq((cn['sim_pi2_5_pure_k2'], cn['sim_pi97_5_pure_k2']), (11.0, 23.0), 'CR nonparam simulated pure PI')
+    ck += _eq(cn['n_perm_pure_ge_obs'], 0, 'CR nonparam pure exceedances = 0')
+    ck += _close(cn['P_perm_pure_ps'], 1 / 20001, 'CR nonparam Phipson-Smyth pure P', rel=1e-12, abs_tol=1e-15)
+    ck += _eq((cn['obs_conc_pairs'], cn['tot_study_pairs_k2']), (16389, 16389), 'CR observed concordant study pairs 16389/16389')
+    ck += _close(cn['obs_conc_pair_rate'], 1.0, 'CR observed concordant pair rate', rel=0.0, abs_tol=1e-15)
+    ck += _close(cn['obs_conc_pair_ci_lo_pct'], 99.97656624185416, 'CR pairwise concordance Wilson lo pct', rel=1e-12, abs_tol=1e-11)
+    ck += _close(cn['obs_conc_pair_ci_hi_pct'], 100.0, 'CR pairwise concordance Wilson hi pct', rel=0.0, abs_tol=1e-12)
+    ck += _close(cn['null_expected_conc_pair_pct'], 54.60830641952056, 'CR null expected concordant pair pct', rel=1e-12, abs_tol=1e-11)
+    ck += _close(cn['excess_conc_pair_pp'], 45.39169358047944, 'CR excess concordant pair pp', rel=1e-12, abs_tol=1e-11)
+    ck += _close(cn['sim_mean_conc_pair_rate'], 0.5457032796387822, 'CR perm mean concordant pair rate', rel=1e-11, abs_tol=1e-12)
+    ck += _close(cn['sim_pi2_5_conc_pair_rate'], 0.5296235279760815, 'CR perm concordance PI2.5', rel=1e-11, abs_tol=1e-12)
+    ck += _close(cn['sim_pi97_5_conc_pair_rate'], 0.566904631155043, 'CR perm concordance PI97.5', rel=1e-11, abs_tol=1e-12)
+    ck += _eq((cn['n_perm_conc_ge_obs'], cn['P_perm_conc_ps']), (0, 1 / 20001), 'CR nonparam concordance 0 exceedances and PS P')
+
+    bb = cr['beta_binomial_icc']
+    ck += _eq((bb['n_ensts'], bb['n_pure_concordant_ensts'], bb['n_pure_opposite_ensts']), (162, 64, 98), 'CR beta-binomial ENST counts')
+    ck += _close(bb['mle_mean_pi'], 98 / 162, 'CR beta-binomial boundary mean pi', rel=1e-12, abs_tol=1e-15)
+    ck += _close(bb['mle_icc_rho'], 1.0, 'CR beta-binomial MLE ICC rho', rel=0.0, abs_tol=1e-12)
+    ck += _close(bb['profile_lr_ci_lo'], 0.978922, 'CR beta-binomial profile-LR CI lo (rounded 6 dp)', rel=0.0, abs_tol=1e-12)
+    ck += _close(bb['profile_lr_ci_hi'], 1.0, 'CR beta-binomial profile-LR CI hi', rel=0.0, abs_tol=1e-12)
+    ck += _close(bb['neg_log_lik_at_mle'], 108.69527606291118, 'CR beta-binomial boundary negative log-likelihood', rel=1e-12, abs_tol=1e-9)
+    if tables_dir is not None:
+        tdir_cr = Path(tables_dir)
+        t12a = pd.read_csv(tdir_cr / 'esm_table_s12a_cross_platform_concordance.csv')
+        t12b = pd.read_csv(tdir_cr / 'esm_table_s12b_locus_independence.csv')
+        t12c = pd.read_csv(tdir_cr / 'esm_table_s12c_cross_study_robustness_effect_sizes.csv')
+        ck += _eq((len(t12a), int(t12a.loc[0, 'n_agree']), int(t12a.loc[0, 'n_paired'])), (5, 50, 50), 'CSV S12a shape and overall 50/50')
+        ck += _eq(int(t12a['n_paired'].iloc[1:].sum()), 50, 'CSV S12a subclass denominator sum')
+        ck += _eq((len(t12b), t12b['union_graph_clusters'].tolist()), (3, [53, 42, 34]), 'CSV S12b union-graph clusters')
+        ck += _eq(len(t12c), 4, 'CSV S12c row count')
+
     return {'status': 'passed', 'n_checks_passed': ck, 'n_assertion_groups': n_checks + 11}

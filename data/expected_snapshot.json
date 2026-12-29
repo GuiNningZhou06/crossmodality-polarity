@@ -3416,5 +3416,123 @@
       "P_perm_mc_ci_lo": 0.00109464826191461,
       "P_perm_mc_ci_hi": 0.002257978548854005
     }
+  },
+  "cross_study_robustness": {
+    "meta": {
+      "seed": 20261229,
+      "n_perm": 20000,
+      "olink_project": "UKB_PPP_EUR",
+      "soma_project": "Sun_2018",
+      "null_platform_consistency": 0.5,
+      "bh_note": "Cross-platform exact binomial test is a single pre-specified test (m = 1) outside existing BH families."
+    },
+    "cross_platform": {
+      "n_dual_pqtl_study_signals": 50,
+      "n_dual_platform_signals": 50,
+      "n_agree": 50,
+      "agree_pct": 100.0,
+      "ci_lo_pct": 92.86524008666413,
+      "ci_hi_pct": 100.0,
+      "n_both_concordant": 44,
+      "n_both_opposite": 6,
+      "P_exact_binomial_vs_half": 8.881784197001252e-16,
+      "by_class": [
+        {
+          "mol_class": "gene_level_ge",
+          "n_agree": 16,
+          "n": 16,
+          "pct": 100.0,
+          "ci_lo_pct": 80.63923194655636,
+          "ci_hi_pct": 100.0
+        },
+        {
+          "mol_class": "tx_isoform",
+          "n_agree": 20,
+          "n": 20,
+          "pct": 100.0,
+          "ci_lo_pct": 83.88748419471807,
+          "ci_hi_pct": 100.0
+        },
+        {
+          "mol_class": "exon",
+          "n_agree": 13,
+          "n": 13,
+          "pct": 100.0,
+          "ci_lo_pct": 77.19046276458016,
+          "ci_hi_pct": 99.99999999999999
+        },
+        {
+          "mol_class": "eqtl_other",
+          "n_agree": 1,
+          "n": 1,
+          "pct": 100.0,
+          "ci_lo_pct": 20.654931437723747,
+          "ci_hi_pct": 100.0
+        }
+      ]
+    },
+    "locus_independence": {
+      "cross_study_ensts": {
+        "label": "Cross-study ENSTs (k_study >= 2)",
+        "n_entities": 81,
+        "n_distinct_geneIds": 53,
+        "leadLocusId_clusters": 81,
+        "gwas_anchor_clusters": 53,
+        "union_graph_clusters": 53
+      },
+      "multi_enst_genes": {
+        "label": "Multi-ENST genes (B2 primary denominator)",
+        "n_entities": 42,
+        "n_distinct_geneIds": 42,
+        "leadLocusId_clusters": 42,
+        "gwas_anchor_clusters": 42,
+        "union_graph_clusters": 42
+      },
+      "dual_genes": {
+        "label": "Dual-polarity genes (B2 observed dual)",
+        "n_entities": 34,
+        "n_distinct_geneIds": 34,
+        "leadLocusId_clusters": 34,
+        "gwas_anchor_clusters": 34,
+        "union_graph_clusters": 34
+      }
+    },
+    "cross_study_nonparam": {
+      "n_slots_tx_study": 1031,
+      "n_opp_slots": 672,
+      "pool_opp_rate": 0.6517943743937924,
+      "k2_n_ensts": 81,
+      "obs_pure_k2": 81,
+      "sim_expected_pure_k2": 16.7804,
+      "sim_pi2_5_pure_k2": 11.0,
+      "sim_pi97_5_pure_k2": 23.0,
+      "n_perm_pure_ge_obs": 0,
+      "P_perm_pure_ps": 4.999750012499375e-05,
+      "obs_conc_pairs": 16389,
+      "tot_study_pairs_k2": 16389,
+      "obs_conc_pair_rate": 1.0,
+      "obs_conc_pair_ci_lo_pct": 99.97656624185416,
+      "obs_conc_pair_ci_hi_pct": 100.0,
+      "null_expected_conc_pair_rate": 0.5460830641952056,
+      "null_expected_conc_pair_pct": 54.60830641952056,
+      "excess_conc_pair_pp": 45.39169358047944,
+      "sim_mean_conc_pair_rate": 0.5457032796387822,
+      "sim_pi2_5_conc_pair_rate": 0.5296235279760815,
+      "sim_pi97_5_conc_pair_rate": 0.566904631155043,
+      "n_perm_conc_ge_obs": 0,
+      "P_perm_conc_ps": 4.999750012499375e-05
+    },
+    "beta_binomial_icc": {
+      "n_ensts": 162,
+      "n_pure_concordant_ensts": 64,
+      "n_pure_opposite_ensts": 98,
+      "mle_mean_pi": 0.6049382716049383,
+      "mle_icc_rho": 1.0,
+      "profile_lr_ci_lo": 0.978922,
+      "profile_lr_ci_hi": 1.0,
+      "neg_log_lik_at_mle": 108.69527606291118,
+      "ci_method": "Profile likelihood-ratio 95% CI with boundary limit likelihood at rho = 1 (exact for all-pure ENSTs); rounded to 6 decimals for deterministic cross-platform serialization",
+      "role": "Effect-size estimate of intraclass directional correlation across studies, not a null test against label exchangeability"
+    }
   }
 }

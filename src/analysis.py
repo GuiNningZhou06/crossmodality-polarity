@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .cross_study import compute_cross_study_polarity
+from .cross_study import compute_cross_study_polarity, compute_cross_study_robustness
 from .sensitivity import compute_sensitivity
 from .stats_utils import Z_975, bh_adjust, fisher_2x2, mann_whitney_with_effect, relative_reduction_ci, wilson_ci
 
@@ -907,6 +907,9 @@ def run_all_analysis(
     # Cross-study purity null tests (Poisson-binomial) and dual-polarity permutation enrichment
     stats['cross_study_polarity'] = compute_cross_study_polarity(
         pairs, txp, syms_map, tdir, n_mc=20000, seed=20261229
+    )
+    stats['cross_study_robustness'] = compute_cross_study_robustness(
+        pairs, txp, tdir, n_perm=20000, seed=20261229
     )
 
     return stats
