@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+results/
+figures/
+data/rebuilt/
+data/folr3/rebuilt/
+.DS_Store

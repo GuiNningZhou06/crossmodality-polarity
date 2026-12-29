@@ -1,0 +1,661 @@
+{
+  "id": "ENSG00000110203",
+  "display_name": "FOLR3",
+  "start": 72114869,
+  "end": 72141085,
+  "strand": 1,
+  "assembly_name": "GRCh38",
+  "seq_region_name": "11",
+  "canonical_transcript": "ENST00000611028.3",
+  "exons_gene": [],
+  "transcripts": [
+    {
+      "id": "ENST00000622388",
+      "display_name": "FOLR3-205",
+      "start": 72114869,
+      "end": 72139628,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00003717936",
+          "start": 72114869,
+          "end": 72114925,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003729325",
+          "start": 72115035,
+          "end": 72115185,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003752856",
+          "start": 72138961,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003732928",
+          "start": 72139587,
+          "end": 72139628,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000612844",
+      "display_name": "FOLR3-204",
+      "start": 72135710,
+      "end": 72139892,
+      "strand": 1,
+      "biotype": "nonsense_mediated_decay",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00001093197",
+          "start": 72135710,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735943",
+          "start": 72138833,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003725992",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003733420",
+          "start": 72139587,
+          "end": 72139892,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000611028",
+      "display_name": "FOLR3-203",
+      "start": 72135725,
+      "end": 72139892,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 1,
+      "exons": [
+        {
+          "id": "ENSE00003752652",
+          "start": 72135725,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003752856",
+          "start": 72138961,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003738872",
+          "start": 72139587,
+          "end": 72139892,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000546166",
+      "display_name": "FOLR3-202",
+      "start": 72135848,
+      "end": 72139022,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00002254399",
+          "start": 72135848,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00002240615",
+          "start": 72138961,
+          "end": 72139022,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000545379",
+      "display_name": "FOLR3-201",
+      "start": 72139250,
+      "end": 72139717,
+      "strand": 1,
+      "biotype": "retained_intron",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00002239933",
+          "start": 72139250,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00002274336",
+          "start": 72139587,
+          "end": 72139717,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000897859",
+      "display_name": "FOLR3-206",
+      "start": 72124298,
+      "end": 72141085,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004356804",
+          "start": 72124298,
+          "end": 72124897,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003752856",
+          "start": 72138961,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004356801",
+          "start": 72139587,
+          "end": 72141085,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000897860",
+      "display_name": "FOLR3-207",
+      "start": 72135699,
+      "end": 72141085,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004356805",
+          "start": 72135699,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004356803",
+          "start": 72138833,
+          "end": 72139060,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004356801",
+          "start": 72139587,
+          "end": 72141085,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000946849",
+      "display_name": "FOLR3-208",
+      "start": 72135699,
+      "end": 72141085,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004356805",
+          "start": 72135699,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004432694",
+          "start": 72135953,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003752856",
+          "start": 72138961,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004356801",
+          "start": 72139587,
+          "end": 72141085,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00000946850",
+      "display_name": "FOLR3-209",
+      "start": 72135699,
+      "end": 72141085,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004356805",
+          "start": 72135699,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004432692",
+          "start": 72135913,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003752856",
+          "start": 72138961,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004356801",
+          "start": 72139587,
+          "end": 72141085,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00001090507",
+      "display_name": "FOLR3-210",
+      "start": 72135675,
+      "end": 72139892,
+      "strand": 1,
+      "biotype": "nonsense_mediated_decay",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004714064",
+          "start": 72135675,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714072",
+          "start": 72138966,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714071",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003733420",
+          "start": 72139587,
+          "end": 72139892,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00001090508",
+      "display_name": "FOLR3-211",
+      "start": 72135723,
+      "end": 72139892,
+      "strand": 1,
+      "biotype": "nonsense_mediated_decay",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004714067",
+          "start": 72135723,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004432694",
+          "start": 72135953,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735943",
+          "start": 72138833,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003725992",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003733420",
+          "start": 72139587,
+          "end": 72139892,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00001090509",
+      "display_name": "FOLR3-212",
+      "start": 72135725,
+      "end": 72139891,
+      "strand": 1,
+      "biotype": "nonsense_mediated_decay",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00003752652",
+          "start": 72135725,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714062",
+          "start": 72138961,
+          "end": 72139060,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714063",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714070",
+          "start": 72139587,
+          "end": 72139891,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00001090510",
+      "display_name": "FOLR3-213",
+      "start": 72135802,
+      "end": 72139885,
+      "strand": 1,
+      "biotype": "nonsense_mediated_decay",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004714068",
+          "start": 72135802,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714072",
+          "start": 72138966,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714071",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714069",
+          "start": 72139587,
+          "end": 72139885,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00001090511",
+      "display_name": "FOLR3-214",
+      "start": 72135802,
+      "end": 72139882,
+      "strand": 1,
+      "biotype": "nonsense_mediated_decay",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004714065",
+          "start": 72135802,
+          "end": 72135841,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735943",
+          "start": 72138833,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003725992",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004714066",
+          "start": 72139587,
+          "end": 72139882,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "id": "ENST00001139870",
+      "display_name": "FOLR3-215",
+      "start": 72135699,
+      "end": 72141085,
+      "strand": 1,
+      "biotype": "protein_coding",
+      "is_canonical": 0,
+      "exons": [
+        {
+          "id": "ENSE00004356805",
+          "start": 72135699,
+          "end": 72135768,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00001267095",
+          "start": 72135947,
+          "end": 72136120,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003752856",
+          "start": 72138961,
+          "end": 72139149,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00003735859",
+          "start": 72139347,
+          "end": 72139482,
+          "strand": 1,
+          "rank": null
+        },
+        {
+          "id": "ENSE00004356801",
+          "start": 72139587,
+          "end": 72141085,
+          "strand": 1,
+          "rank": null
+        }
+      ]
+    }
+  ]
+}

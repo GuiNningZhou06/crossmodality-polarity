@@ -1,0 +1,7 @@
+{
+  "n_base_coloc_lead_rows": 1597289,
+  "description": "Row count of the lead-credible-set colocalisation base table produced by sql/01_colocalised_lead_cs_base.sql with h4>=0.8 and clpp>=0.3.",
+  "h4_min": 0.8,
+  "clpp_min": 0.3,
+  "biosample_id": "UBERON_0001969"
+}
