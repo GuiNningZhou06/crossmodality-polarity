@@ -90,14 +90,19 @@ def sci_math(x: float, digits: int = 1, with_p: bool = False) -> str:
 
 
 def q_math(q: float) -> str:
-    """Return mathtext-ready numeric string for BH q values (unitless)."""
+    """Return mathtext-ready numeric string for BH q values (unitless), matching text/Table 1 precision."""
     if q <= 0 or q < 1e-300:
         return r'$<10^{-300}$'
-    if q >= 0.001:
+    if q >= 0.01:
         return f'{q:.3f}'
-    exp = int(f'{q:.1e}'.split('e')[1])
+    if q >= 0.001:
+        return f'{q:.4f}'
+    exp = int(f'{q:.2e}'.split('e')[1])
     mant = q / (10 ** exp)
-    return f'${mant:.1f} \\times 10^{{{exp}}}$'
+    if mant >= 9.995:
+        mant /= 10.0
+        exp += 1
+    return f'${mant:.2f} \\times 10^{{{exp}}}$'
 
 
 def blended_xfig_ydata(ax):

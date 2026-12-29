@@ -477,12 +477,15 @@ def fig3(stats: dict, tables_dir: Path, fig_dir: Path) -> tuple[Path, Path]:
     ax3.set_ylabel('Pure-opposite (100%) ENSTs per gene', fontsize=8.3)
     ax3.text(0.98, 0.96, f"Single-polarity\n{len(single)} genes (circles)", transform=ax3.transAxes,
              ha='right', va='top', fontsize=7.1, color=C_BLACK, linespacing=1.38)
-    ax3.text(0.98, 0.75, f"Dual-polarity\n{len(both)} genes ({ip['tx']['pct_genes_both_polarities']:.2f}%)", transform=ax3.transAxes,
+    ax3.text(0.98, 0.75, f"Dual-polarity\n{len(both)}/{ip['tx']['n_genes_with_tx']} genes ({ip['tx']['pct_genes_both_polarities']:.2f}%)", transform=ax3.transAxes,
              ha='right', va='top', fontsize=7.1, color=C_BLACK, linespacing=1.38)
     assert len(single) + len(both) == ip['tx']['n_genes_with_tx']
 
-    # d: dumbbell of ENST counts for the six named genes in caption order
-    order_names = ['CTSH', 'NQO2', 'TYMP', 'CHMP1A', 'PRKAB1', 'CD6']
+    # d: dumbbell of ENST counts for the six genes with highest pure-opposite ENST burden
+    top6 = dual.sort_values(['n_pure_opp_enst', 'n_pure_con_enst', 'symbol'], ascending=[False, False, True],
+                            kind='mergesort').head(6)
+    order_names = list(top6['symbol'])
+    assert order_names == ['CTSH', 'NQO2', 'TYMP', 'CHMP1A', 'PRKAB1', 'CD6']
     sub = dual.set_index('symbol').loc[order_names].reset_index()
     ys = list(range(len(sub)))[::-1]
     xmax_c = int(max(sub['n_pure_con_enst'].max(), sub['n_pure_opp_enst'].max())) + 1
@@ -742,7 +745,7 @@ def fig5(stats: dict, tables_dir: Path, fig_dir: Path, data_dir: Path) -> tuple[
     ax3.set_xticks([-1.5, -1.0, -0.5, 0, 0.5, 1.0, 1.5])
     ax3.set_xticklabels(['−1.5', '−1.0', '−0.5', '0', '0.5', '1.0', '1.5'])
     ax3.set_ylim(-0.75, 1.92)
-    ax3.set_xlabel(f"{w['lead_ge_rsid']} (CTA allele) effect β", fontsize=8.0, labelpad=3)
+    ax3.set_xlabel(f"{w['lead_ge_rsid']} ({w['lead_ge_alt']} allele) effect β", fontsize=8.0, labelpad=3)
     panel_label(ax3, 'c', x=-0.28, y=1.06)
 
     # Panel d: true GRCh38 CDS/UTR gene model with UTR lower boxes, CDS full-height boxes,
@@ -876,7 +879,7 @@ def fig5(stats: dict, tables_dir: Path, fig_dir: Path, data_dir: Path) -> tuple[
     xs_ptc = xmap(ptc_nmd)
     xs_e4end = xmap(ex4_end)
     ax4.plot([xs_ptc, xs_ptc], [y_nmd - 0.19, y_nmd + 0.23], color=C_ACCENT, lw=1.9, zorder=8)
-    ax4.text(xs_ptc, y_nmd + 0.27, 'PTC', ha='center', va='bottom', fontsize=8.0, fontweight='bold', color=C_BLACK)
+    ax4.text(xs_ptc - 3.5, y_nmd + 0.26, 'PTC', ha='right', va='bottom', fontsize=8.0, fontweight='bold', color=C_BLACK)
     y_dim = y_nmd - 0.30
     ax4.plot([xs_ptc, xs_ptc], [y_nmd - 0.20, y_dim], color=C_GREY, lw=0.6, ls=':', zorder=5)
     ax4.plot([xs_e4end, xs_e4end], [y_nmd - 0.12, y_dim], color=C_GREY, lw=0.6, ls=':', zorder=5)
@@ -894,6 +897,17 @@ def fig5(stats: dict, tables_dir: Path, fig_dir: Path, data_dir: Path) -> tuple[
              ha='right', va='center', fontsize=8.2, fontweight='bold', color=C_BLACK,
              bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none'), zorder=9)
 
+    # Exon number labels on NMD track (exons 1..5; exon 4 number placed right of PTC tick to avoid overlap)
+    ex_labels_nmd = [
+        (xmap(e1n[0]) + xmap(e1n[1])) / 2.0,
+        (xmap(e2n[0]) + xmap(e2n[1])) / 2.0,
+        (xmap(e3n[0]) + xmap(e3n[1])) / 2.0,
+        (xs_ptc + xmap(e4n[1])) / 2.0,
+        (xmap(e5n[0]) + xmap(e5n[1])) / 2.0,
+    ]
+    for k, xx in enumerate(ex_labels_nmd, 1):
+        ax4.text(xx, y_nmd + 0.23, f'{k}', ha='center', va='bottom', fontsize=7.0, color=C_BLACK, zorder=8)
+
     # Left-hand isoform labels
     ax4.text(166, y_can + 0.10, 'ENST00000611028', ha='right', va='center', fontsize=7.8, fontweight='bold', color=C_BLACK)
     ax4.text(166, y_can - 0.12, f"Canonical, {cds_ann['protein_len_aa_canonical']} aa", ha='right', va='center', fontsize=7.0, color=C_BLACK)
@@ -907,6 +921,8 @@ def fig5(stats: dict, tables_dir: Path, fig_dir: Path, data_dir: Path) -> tuple[
     ax4.text(195, y_key, 'Coding sequence (full height)', ha='left', va='center', fontsize=7.0, color=C_BLACK)
     ax4.add_patch(plt.Rectangle((392, y_key - 0.045), 14, 0.09, facecolor='white', edgecolor=C_BLACK, lw=0.75))
     ax4.text(411, y_key, 'UTR / non-coding (lower height)', ha='left', va='center', fontsize=7.0, color=C_BLACK)
+    ax4.add_patch(plt.Rectangle((640, y_key - 0.09), 14, 0.18, facecolor=C_ACCENT, edgecolor=C_BLACK, lw=0.6))
+    ax4.text(659, y_key, 'Exon 3 extension', ha='left', va='center', fontsize=7.0, color=C_BLACK)
 
     sb_len = 100.0 / (72139915.0 - 72138810.0) * (985.0 - 425.0)
     ax4.plot([985 - sb_len, 985], [y_key, y_key], color=C_BLACK, lw=1.3)

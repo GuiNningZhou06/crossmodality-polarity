@@ -21,6 +21,8 @@ Inference units, clustering and multiplicity policy
     * Study-level tx-signal translation-fate sensitivity tests: family m = 3.
     * GTEx whole-blood single-biosample comparisons vs pure ge: family m = 3.
     * Per-gene study-signal non-ge vs pure-ge tests (genes non-empty in both layers): family m = 141.
+    * Cross-study polarity purity Poisson-binomial tests (7 pre-specified strata): family m = 7;
+      cross-isoform dual-polarity permutation enrichment is one single test (no family).
       Pair-level per-gene tests are reported separately and labelled descriptive only.
 """
 from __future__ import annotations
@@ -31,6 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .cross_study import compute_cross_study_polarity
 from .sensitivity import compute_sensitivity
 from .stats_utils import Z_975, bh_adjust, fisher_2x2, mann_whitney_with_effect, relative_reduction_ci, wilson_ci
 
@@ -786,6 +789,10 @@ def run_all_analysis(
 
     lead_g = ge_cc[ge_cc['pos_int'] == FOLR3_LEAD_POS].iloc[0]
     lead_t = tx_cc[tx_cc['pos_int'] == FOLR3_LEAD_POS].iloc[0]
+    # eQTL Catalogue summary statistics encode beta relative to ALT allele (REF = ref, ALT = alt);
+    # variant string is chr11_72139110_CTA_C (REF = CTA, ALT = C). Assert both files share allele coding.
+    assert str(lead_g['ref']) == str(lead_t['ref']) and str(lead_g['alt']) == str(lead_t['alt'])
+    assert str(lead_g['ref']) == 'CTA' and str(lead_g['alt']) == 'C'
     lead_g_ci = (float(lead_g['bv'] - Z_975 * lead_g['sef']), float(lead_g['bv'] + Z_975 * lead_g['sef']))
     lead_t_ci = (float(lead_t['bv'] - Z_975 * lead_t['sef']), float(lead_t['bv'] + Z_975 * lead_t['sef']))
 
@@ -830,6 +837,8 @@ def run_all_analysis(
             'n_win_ge': n_win_ge, 'n_win_tx': n_win_tx,
             'lead_ge_beta': float(lead_g['bv']), 'lead_ge_se': float(lead_g['sef']), 'lead_ge_p': float(lead_g['pv']),
             'lead_ge_ci': lead_g_ci, 'lead_ge_rsid': str(lead_g['rsid']), 'lead_ge_variant': str(lead_g['variant']),
+            'lead_ge_ref': str(lead_g['ref']), 'lead_ge_alt': str(lead_g['alt']),
+            'lead_tx_ref': str(lead_t['ref']), 'lead_tx_alt': str(lead_t['alt']),
             'lead_tx_beta': float(lead_t['bv']), 'lead_tx_se': float(lead_t['sef']), 'lead_tx_p': float(lead_t['pv']),
             'lead_tx_ci': lead_t_ci,
             'n_shared': n_shared, 'n_sig_both': n_sig_both, 'n_sig_both_opp': n_sig_both_opp,
@@ -893,6 +902,11 @@ def run_all_analysis(
     )
     enst_df[['enst', 'opp']].sort_values(['opp', 'enst'], ascending=[False, True], kind='mergesort').to_csv(
         tdir / 'plot_enst_sorted_opp.csv', index=False
+    )
+
+    # Cross-study purity null tests (Poisson-binomial) and dual-polarity permutation enrichment
+    stats['cross_study_polarity'] = compute_cross_study_polarity(
+        pairs, txp, syms_map, tdir, n_mc=20000, seed=20261229
     )
 
     return stats
