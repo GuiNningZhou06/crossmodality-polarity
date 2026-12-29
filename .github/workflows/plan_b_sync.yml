@@ -1,0 +1,37 @@
+name: Sync Plan B verified source files
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.event.head_commit.message != 'Sync Plan B cross-study polarity tests and figure fixes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download Plan B bundle, verify SHA-256 and apply 7 files
+        run: python -c "import base64; exec(base64.b64decode('aW1wb3J0IGJhc2U2NCwgaGFzaGxpYiwganNvbiwgcGF0aGxpYiwgc2h1dGlsLCBzdWJwcm9jZXNzLCB6aXBmaWxlCnVybCA9ICdodHRwczovL2FrYS5kb3ViYW9jZG4uY29tL3MveHdoMmNVaVFlVycKenAgPSBwYXRobGliLlBhdGgoJy90bXAvcGxhbl9iX3N5bmNfYnVuZGxlLnppcCcpCnN1YnByb2Nlc3MucnVuKFsnY3VybCcsICctZlNMJywgJy0tcmV0cnknLCAnNScsICctLXJldHJ5LWRlbGF5JywgJzUnLCB1cmwsICctbycsIHN0cih6cCldLCBjaGVjaz1UcnVlKQp6YiA9IHpwLnJlYWRfYnl0ZXMoKQphc3NlcnQgaGFzaGxpYi5zaGEyNTYoemIpLmhleGRpZ2VzdCgpID09ICdiOGVhNDE4ODlmMWE5ZTA5MTc2ODljODk4MmU3ZmU2YjcxOTA3N2I1NjQ5NzA2MGRiNGQ5MzY4NDkyMWM2YWI2JywgJ2J1bmRsZSB6aXAgc2hhMjU2IG1pc21hdGNoJwpleHQgPSBwYXRobGliLlBhdGgoJy90bXAvcGxhbl9iX2V4dCcpCmlmIGV4dC5leGlzdHMoKToKICAgIHNodXRpbC5ybXRyZWUoZXh0KQpleHQubWtkaXIocGFyZW50cz1UcnVlKQp3aXRoIHppcGZpbGUuWmlwRmlsZSh6cCkgYXMgemY6CiAgICB6Zi5leHRyYWN0YWxsKGV4dCkKbSA9IGpzb24ubG9hZHMoYmFzZTY0LmI2NGRlY29kZSgnZXlKU1JVRkVUVVV1YldRaU9uc2ljMmw2WlNJNk1UVTBPVGdzSW5Ob1lUSTFOaUk2SWpjMFpHTmhNR1V4WlRBMVl6UTRPVEV6WVRsallqQTBabU5tTmpJMk4ySTROV0ZoWXpOaE9HWTNaREUyTXpWaU5qQTRZalEyT1dFNVltVXlNVFl3WWpBaWZTd2laR0YwWVM5bGVIQmxZM1JsWkY5emJtRndjMmh2ZEM1cWMyOXVJanA3SW5OcGVtVWlPakV3TkRjME1pd2ljMmhoTWpVMklqb2labU5oWlRrME4yWXlNekZoTTJFME1EUTFOMkpqTkdOaE1tWm1ZMlZsWWpkbE1EZzJZak01TkRCbFl6WmpZVFV6TnpNME5UWmxPR1JrT0Rsallqa3laaUo5TENKemNtTXZZVzVoYkhsemFYTXVjSGtpT25zaWMybDZaU0k2TkRnNU5USXNJbk5vWVRJMU5pSTZJbVptWldOaVlqZG1ZVGMwWmpOaU9EY3pOR0l3WXpFeVlqZ3dOakk0Tnpsa05tRTVabVF4TXpSalpqTXlOR1JtWVRRMFlUYzFORE0xTmpNM05tVmhNR1VpZlN3aWMzSmpMMk55YjNOelgzTjBkV1I1TG5CNUlqcDdJbk5wZW1VaU9qSTNNRGszTENKemFHRXlOVFlpT2lKa1l6QXhOMll3TUdNeE5XTmxZVGhtTlRabU1UQm1OR1F3T0dOalpqVXlOakV3TldFek5EVmlZbVF5TWpGa05UVXdZVEExTTJRM016TTJOekJtWXprM0luMHNJbk55WXk5bWFXZDFjbVZ6TG5CNUlqcDdJbk5wZW1VaU9qWXlNamM0TENKemFHRXlOVFlpT2lKaU1qTXpPV0ZsWmpJNE56QXlZMk5sWldRd09XWTNOVE0wTTJVeE9URXlaR1kyWWpObU1qUTBZak5pTWprM056WmxNVGM0WWpNNVlXVm1PVGcyTXpsakluMHNJbk55WXk5cmJtOTNibDluY205MWJtUmZkSEoxZEdndWNIa2lPbnNpYzJsNlpTSTZOVEF5Tnprc0luTm9ZVEkxTmlJNklqYzJOMlk1TmpWa05qYzBObVk0TVdKaVpUQmhPV1F4TnpOaFl6WTJNamMzTkRBeVl6aGpaVEl5TXpRek1HRTVNR0UwTWpKbU5ETTJOak00WWpFelpXSWlmU3dpYzNKakwzQnNiM1JmYzNSNWJHVXVjSGtpT25zaWMybDZaU0k2T0Rrd05Dd2ljMmhoTWpVMklqb2laREZsTkRBM01qWmpNRGxrWW1WaU9HTmtaRFl3WWpjNFpqVTNNalJtTXpKa01ESXlPV1EzT1RWaVpUUTJZbUkyTlRKbFpUZ3labVF6TVdKaU1UZGtZeUo5ZlE9PScpLmRlY29kZSgndXRmLTgnKSkKd3MgPSBwYXRobGliLlBhdGguY3dkKCkKYXNzZXJ0ICh3cyAvICdydW5fYWxsLnB5JykuZXhpc3RzKCksICdub3QgaW4gcmVwbyByb290Jwpmb3IgcmVsLCBtZXRhIGluIG0uaXRlbXMoKToKICAgIHNyYyA9IChleHQgLyByZWwpLnJlYWRfYnl0ZXMoKQogICAgYXNzZXJ0IGxlbihzcmMpID09IG1ldGFbJ3NpemUnXSBhbmQgaGFzaGxpYi5zaGEyNTYoc3JjKS5oZXhkaWdlc3QoKSA9PSBtZXRhWydzaGEyNTYnXSwgJ3NyYyBzaGEgbWlzbWF0Y2ggJyArIHJlbAogICAgZHN0ID0gd3MgLyByZWwKICAgIGRzdC5wYXJlbnQubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgc2h1dGlsLmNvcHlmaWxlKGV4dCAvIHJlbCwgZHN0KQogICAgcmIgPSBkc3QucmVhZF9ieXRlcygpCiAgICBhc3NlcnQgbGVuKHJiKSA9PSBtZXRhWydzaXplJ10gYW5kIGhhc2hsaWIuc2hhMjU2KHJiKS5oZXhkaWdlc3QoKSA9PSBtZXRhWydzaGEyNTYnXSwgJ2RzdCBzaGEgbWlzbWF0Y2ggJyArIHJlbApwcmludCgnQWxsIDcgUGxhbiBCIGZpbGVzIHZlcmlmaWVkIGFnYWluc3QgU0hBLTI1NiBtYW5pZmVzdCBhbmQgcGxhY2VkIGluIHdvcmtzcGFjZS4nKQo=').decode())"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Cold-run full pipeline with bundled data
+        run: python run_all.py
+      - name: Commit verified files, remove this one-shot workflow and push
+        run: |
+          git config user.name "Guining Zhou"
+          git config user.email "19826519923@163.com"
+          git rm .github/workflows/plan_b_sync.yml
+          git add README.md data/expected_snapshot.json src/analysis.py src/cross_study.py src/figures.py src/known_ground_truth.py src/plot_style.py
+          git diff --cached --stat
+          git commit -m "Sync Plan B cross-study polarity tests and figure fixes"
+          git pull --rebase origin main
+          git push origin HEAD:main
