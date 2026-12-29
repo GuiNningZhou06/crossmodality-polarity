@@ -1,0 +1,10 @@
+rightStudyType,mol_class,studyId,projectId,biosampleId,traitFromSource,qtl_nSamples,h4,clpp,r
+sqtl,leafcutter_intron,qts000024_qtd000433_quach_2016_leafcutter_monocyte_iav_11_72136120_72138833_clu_33584__,Quach_2016,CL_0002057,11:72136120:72138833:clu_33584_+,198.0,1.0,1.0,-1.0
+sqtl,leafcutter_intron,qts000015_qtd000125_gtex_v10_leafcutter_adipose_visceral_11_72136120_72138833_clu_59497__,GTEx_v10,UBERON_0010414,11:72136120:72138833:clu_59497_+,606.0,1.0,0.9999654293060303,-1.0
+sqtl,leafcutter_intron,qts000019_qtd000377_lepik_2017_leafcutter_blood_11_72136120_72138961_clu_21138_-,Lepik_2017,UBERON_0000178,11:72136120:72138961:clu_21138_-,443.0,1.0,0.9998941421508789,1.0
+sqtl,leafcutter_intron,qts000024_qtd000423_quach_2016_leafcutter_monocyte_pam3csk4_11_72136120_72138961_clu_32071__,Quach_2016,CL_0002057,11:72136120:72138961:clu_32071_+,196.0,1.0,0.9999977946281433,1.0
+sqtl,leafcutter_intron,qts000053_qtd001001_interval_rna_leafcutter_blood_11_72136120_72138961_clu_46836_-,INTERVAL_RNA,UBERON_0000178,11:72136120:72138961:clu_46836_-,4729.0,1.0,1.0,1.0
+sqtl,leafcutter_intron,qts000015_qtd000330_gtex_v10_leafcutter_spleen_11_72136120_72138961_clu_52954__,GTEx_v10,UBERON_0002106,11:72136120:72138961:clu_52954_+,280.0,1.0,0.9999574422836304,1.0
+sqtl,leafcutter_intron,qts000015_qtd000275_gtex_v10_leafcutter_lung_11_72136120_72138961_clu_63842__,GTEx_v10,UBERON_0008952,11:72136120:72138961:clu_63842_+,652.0,1.0,0.9999620914459229,1.0
+sqtl,leafcutter_intron,qts000053_qtd001001_interval_rna_leafcutter_blood_11_72136120_72138961_clu_81058__,INTERVAL_RNA,UBERON_0000178,11:72136120:72138961:clu_81058_+,4729.0,1.0,1.0,1.0
+sqtl,leafcutter_intron,qts000054_qtd001004_interval_rna_wgs_leafcutter_blood_11_72136120_72138961_clu_81058__,INTERVAL_RNA_WGS,UBERON_0000178,11:72136120:72138961:clu_81058_+,2892.0,1.0,1.0,1.0
